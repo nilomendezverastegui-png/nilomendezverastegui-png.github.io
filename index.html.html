@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KRONAMV — Ecosistema Global de Decisiones, Rutinas, 3D y Monetización | NAMV</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            surface: '#060913',
+            card: '#0d1324',
+            cardHover: '#131c36',
+            accent: '#00f5d4',
+            accent2: '#3b82f6',
+            gold: '#fbbf24'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #060913;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    .glass-nav {
+      background: rgba(6, 9, 19, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hero-glow {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0, 245, 212, 0.14), transparent 40%),
+        radial-gradient(circle at 80% 30%, rgba(59, 130, 246, 0.16), transparent 45%),
+        radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.09), transparent 50%);
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #00f5d4 0%, #38bdf8 50%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .card-border {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-border:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 245, 212, 0.45);
+      box-shadow: 0 14px 34px -10px rgba(0, 245, 212, 0.16);
+    }
+    input[type="range"] {
+      accent-color: #00f5d4;
+    }
+
+    /* 3D Prototype Stage */
+    .stage-3d {
+      perspective: 900px;
+    }
+    .avatar-3d {
+      width: 170px;
+      height: 230px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out;
+    }
+    .avatar-3d.auto-spin {
+      animation: spin3d 9s linear infinite;
+    }
+    @keyframes spin3d {
+      0% { transform: rotateY(-24deg) rotateX(6deg); }
+      50% { transform: rotateY(24deg) rotateX(-4deg); }
+      100% { transform: rotateY(-24deg) rotateX(6deg); }
+    }
+    .wireframe-mode .body-part {
+      background: rgba(0, 245, 212, 0.08) !important;
+      border: 1px dashed rgba(0, 245, 212, 0.85) !important;
+      box-shadow: 0 0 12px rgba(0, 245, 212, 0.25) !important;
+    }
+    @keyframes scanBeam {
+      0%, 100% { top: 8%; opacity: 0.4; }
+      50% { top: 88%; opacity: 1; }
+    }
+    .scan-beam {
+      animation: scanBeam 2.4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-accent selection:text-slate-950">
+
+  <!-- Navbar -->
+  <header class="glass-nav fixed top-0 inset-x-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <a href="#" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent to-blue-500 flex items-center justify-center text-slate-950 font-extrabold text-lg shadow-lg shadow-accent/20">
+          K
+        </div>
+        <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-white">
+          KRON<span class="text-accent">AMV</span>
+        </span>
+      </a>
+
+      <nav class="hidden xl:flex items-center gap-5 text-xs font-medium text-slate-300">
+        <a href="#soluciones" class="hover:text-accent transition">Soluciones</a>
+        <a href="#ensenanza" class="hover:text-accent transition">Modelos</a>
+        <a href="#cronogramas" class="hover:text-accent transition">Cronogramas y Salud</a>
+        <a href="#biometria-3d" class="hover:text-accent transition">Perfil 3D</a>
+        <a href="#evolucion" class="hover:text-accent transition">Evolución Mensual</a>
+        <a href="#lanzamiento" class="hover:text-accent transition">Lanzamiento</a>
+        <a href="#app-finanzas" class="hover:text-accent transition">App y Precios</a>
+        <a href="#autoria" class="hover:text-accent transition">Titularidad</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <select id="globalCurrencySelect" aria-label="Seleccionar moneda" class="bg-slate-900/90 border border-white/15 text-slate-200 text-xs font-semibold rounded-xl px-2.5 py-2 focus:outline-none focus:border-accent cursor-pointer">
+          <option value="PEN" selected>🇵🇪 PEN (S/)</option>
+          <option value="USD_LATAM">🌎 USD LatAm ($)</option>
+          <option value="MXN">🇲🇽 MXN ($)</option>
+          <option value="COP">🇨🇴 COP ($)</option>
+          <option value="CLP">🇨🇱 CLP ($)</option>
+          <option value="ARS">🇦🇷 ARS ($)</option>
+          <option value="BRL">🇧🇷 BRL (R$)</option>
+          <option value="USD">🇺🇸 USD ($)</option>
+          <option value="EUR">🇪🇺 EUR (€)</option>
+          <option value="GBP">🇬🇧 GBP (£)</option>
+        </select>
+        <button onclick="openModal('lista-fundadora')" class="px-3.5 py-2 rounded-xl bg-accent text-slate-950 font-semibold text-xs sm:text-sm hover:bg-teal-300 transition shadow-lg shadow-accent/20 cursor-pointer shrink-0">
+          Acceso Gratis
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-glow pt-28 pb-16 sm:pt-36 sm:pb-24 border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-4xl mx-auto">
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-accent mb-6">
+          <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+          KRONAMV · Creado por NAMV · Descarga Gratuita + Promoción Fundadora
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08] mb-6">
+          Domina tu dinero, tu tiempo, tu salud y tu <span class="gradient-text">prototipo 3D</span> en un solo sistema
+        </h1>
+
+        <p class="text-base sm:text-xl text-slate-300 max-w-3xl mx-auto mb-8 leading-relaxed">
+          <strong class="text-white">KRONAMV</strong> —creado y dirigido bajo la firma <strong class="text-accent">NAMV</strong>— combina modelos de enseñanza por área, cronogramas adaptativos a tu vida y salud, control diario, perfil biométrico con prototipo 3D, evolución mensual y precios accesibles en moneda local.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+          <button onclick="openModal('lista-fundadora')" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-accent text-slate-950 font-bold text-sm sm:text-base hover:bg-teal-300 transition shadow-xl shadow-accent/25 cursor-pointer">
+            Descargar App Gratis y Tomar Promo
+          </button>
+          <a href="#lanzamiento" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/5 border border-white/15 text-white font-semibold text-sm sm:text-base hover:bg-white/10 transition">
+            Ver Tráiler y Campañas
+          </a>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-left">
+          <div class="p-4 rounded-2xl bg-card/80 border border-white/10">
+            <div class="text-2xl sm:text-3xl font-display font-bold text-accent">4 Áreas</div>
+            <div class="text-xs text-slate-400 mt-1">Dinero, tiempo, salud y sostenibilidad</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-card/80 border border-white/10">
+            <div class="text-2xl sm:text-3xl font-display font-bold text-white">3D + Bio</div>
+            <div class="text-xs text-slate-400 mt-1">Perfil biométrico y avatar tridimensional</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-card/80 border border-white/10">
+            <div class="text-2xl sm:text-3xl font-display font-bold text-emerald-400">12 Meses</div>
+            <div class="text-xs text-slate-400 mt-1">Actualización evolutiva continua</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-card/80 border border-white/10">
+            <div class="text-2xl sm:text-3xl font-display font-bold text-amber-300">-40% Promo</div>
+            <div class="text-xs text-slate-400 mt-1">App gratis + tarifa inicial accesible</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. Filterable Global Needs & Solutions -->
+  <section id="soluciones" class="py-20 border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-accent text-xs font-semibold uppercase tracking-widest">Diagnóstico de necesidades reales</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">Motores de KRONAMV por prioridad</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="filterButtons">
+          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-accent text-slate-950 transition cursor-pointer">Todas</button>
+          <button data-filter="finanzas" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition cursor-pointer">Dinero y Riqueza</button>
+          <button data-filter="productividad" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition cursor-pointer">Tiempo y Ejecución</button>
+          <button data-filter="salud" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition cursor-pointer">Salud y Energía</button>
+          <button data-filter="sostenibilidad" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition cursor-pointer">Sostenibilidad</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="solutionsGrid"></div>
+    </div>
+  </section>
+
+  <!-- 2. Teaching Structures & Learning Models by Area -->
+  <section id="ensenanza" class="py-20 border-b border-white/5 bg-slate-950/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <span class="text-accent text-xs font-semibold uppercase tracking-widest">Arquitectura formativa</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">Estructuras de enseñanza y modelos de aprendizaje por área</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2">
+          Cada dominio de <strong class="text-white">KRONAMV</strong> cuenta con un modelo pedagógico práctico diseñado para pasar de la teoría a la ejecución diaria medible.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-6" id="areaTabs">
+        <button data-area="dinero" class="area-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-accent text-slate-950 cursor-pointer">1. Dinero y Finanzas</button>
+        <button data-area="tiempo" class="area-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">2. Gestión del Tiempo</button>
+        <button data-area="salud" class="area-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">3. Salud y Longevidad</button>
+        <button data-area="sostenibilidad" class="area-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">4. Sostenibilidad</button>
+      </div>
+
+      <div id="areaLearningPanel" class="p-6 sm:p-8 rounded-3xl bg-card card-border"></div>
+    </div>
+  </section>
+
+  <!-- 3. Adaptive Schedules & Health Daily Control System -->
+  <section id="cronogramas" class="py-20 border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <span class="text-accent text-xs font-semibold uppercase tracking-widest">Personalización diaria y bienestar</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">Cronogramas a medida y control diario de salud</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2">
+          Configura tu tipo de perfil, jornada laboral y perfil de salud para generar un cronograma diario y un tablero de control estricto.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Configurator -->
+        <div class="lg:col-span-5 p-6 sm:p-7 rounded-3xl bg-card card-border space-y-5">
+          <h3 class="font-display text-lg font-bold text-white">Parámetros de tu día</h3>
+
+          <div>
+            <label class="block text-xs text-slate-300 mb-1.5 font-medium">Tipo de perfil y actividad</label>
+            <select id="profileTypeSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-sm text-white focus:outline-none focus:border-accent">
+              <option value="profesional-tecnico">Profesional / Técnico / Proyecto</option>
+              <option value="emprendedor-negocio">Emprendedor / Gestión de Negocio</option>
+              <option value="estudiante-autonomo">Estudio / Trabajo Autónomo</option>
+              <option value="turnos-operativo">Jornada Operativa / Campo</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs text-slate-300 mb-1.5 font-medium">Tipo de salud y energía base</label>
+            <select id="healthTypeSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-sm text-white focus:outline-none focus:border-accent">
+              <option value="rendimiento-alto">Alto Rendimiento y Fuerza</option>
+              <option value="recuperacion-estres">Recuperación de Estrés y Sueño</option>
+              <option value="metabolico-peso">Control Metabólico y Alimentación</option>
+              <option value="ergonomia-movilidad">Movilidad, Postura y Carga Física</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <span class="text-slate-300">Horas de enfoque laboral / estudio</span>
+              <span id="workHoursVal" class="font-bold text-accent">8 h</span>
+            </div>
+            <input id="workHoursRange" type="range" min="4" max="12" step="1" value="8" class="w-full cursor-pointer" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <span class="text-slate-300">Meta de sueño nocturno</span>
+              <span id="sleepHoursVal" class="font-bold text-emerald-400">7.5 h</span>
+            </div>
+            <input id="sleepHoursRange" type="range" min="6" max="9.5" step="0.5" value="7.5" class="w-full cursor-pointer" />
+          </div>
+
+          <button onclick="generateScheduleAndHealth()" class="w-full py-3 rounded-xl bg-accent text-slate-950 font-bold text-sm hover:bg-teal-300 transition cursor-pointer">
+            Generar Cronograma y Protocolo de Salud
+          </button>
+        </div>
+
+        <!-- Generated Schedule + Daily Strict Health Checklist -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="p-6 sm:p-7 rounded-3xl bg-card card-border">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="font-display text-lg font-bold text-white">Cronograma Diario Generado</h3>
+                <p id="scheduleSubtitle" class="text-xs text-slate-400">Ajustado a tu ritmo y carga operativa.</p>
+              </div>
+              <span id="scheduleBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-accent/15 text-accent border border-accent/30">Activo</span>
+            </div>
+            <div id="scheduleBlocksList" class="space-y-2.5 text-sm"></div>
+          </div>
+
+          <div class="p-6 sm:p-7 rounded-3xl bg-card card-border">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="font-display text-lg font-bold text-white">Control Diario Estricto de Salud</h3>
+                <p id="healthProtocolNote" class="text-xs text-slate-400">Marca tus controles obligatorios del día para calcular tu índice de adherencia.</p>
+              </div>
+              <div class="text-right">
+                <div id="healthAdherenceScore" class="text-xl font-display font-bold text-emerald-400">0%</div>
+                <div class="text-[11px] text-slate-400">Adherencia diaria</div>
+              </div>
+            </div>
+            <div id="healthChecklist" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Biometric Profile & 3D Prototype -->
+  <section id="biometria-3d" class="py-20 border-b border-white/5 bg-slate-950/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <span class="text-accent text-xs font-semibold uppercase tracking-widest">Identidad digital y visualización espacial</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">Perfil biométrico y prototipo 3D personal</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2">
+          Simula el reconocimiento facial/biométrico de tu perfil en <strong class="text-white">KRONAMV</strong> y manipula tu prototipo tridimensional en tiempo real.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- 3D Viewport -->
+        <div class="lg:col-span-6 p-6 sm:p-8 rounded-3xl bg-card card-border flex flex-col items-center justify-between min-h-[420px] relative overflow-hidden">
+          <div class="w-full flex items-center justify-between text-xs text-slate-400 z-10">
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-accent" id="bioStatusBadge">BIO-ID: VERIFICADO</span>
+            <span class="font-mono" id="rotReadout">Y: 0° | X: 0° | Z: 1.00x</span>
+          </div>
+
+          <!-- Scanner laser line -->
+          <div id="scanLine" class="hidden scan-beam absolute inset-x-8 h-0.5 bg-gradient-to-r from-transparent via-accent to-transparent z-20 pointer-events-none"></div>
+
+          <!-- 3D Stylized Humanoid Prototype -->
+          <div class="stage-3d my-6 flex items-center justify-center">
+            <div id="avatar3D" class="avatar-3d auto-spin flex flex-col items-center justify-center">
+              <!-- Halo / Aura -->
+              <div class="w-28 h-28 rounded-full border border-accent/30 absolute -top-2 flex items-center justify-center pointer-events-none"></div>
+              <!-- Head -->
+              <div id="partHead" class="body-part w-14 h-16 rounded-2xl bg-gradient-to-b from-accent/80 to-blue-500/80 border border-white/30 flex flex-col items-center justify-center shadow-lg shadow-accent/20">
+                <div class="flex gap-2.5 mb-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-slate-950"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-slate-950"></span>
+                </div>
+                <span class="w-4 h-0.5 rounded bg-slate-950/70"></span>
+              </div>
+              <!-- Torso -->
+              <div id="partTorso" class="body-part w-24 h-24 mt-1.5 rounded-2xl bg-gradient-to-b from-blue-500/75 to-indigo-600/75 border border-white/25 flex flex-col items-center justify-center px-2 text-center">
+                <span class="text-[10px] font-bold tracking-wider text-white uppercase">KRONAMV</span>
+                <span id="avatarTagName" class="text-[10px] text-accent font-mono truncate max-w-full mt-0.5">NAMV-USER</span>
+              </div>
+              <!-- Limbs -->
+              <div class="flex gap-2 mt-1.5">
+                <div class="body-part w-9 h-16 rounded-xl bg-slate-700/80 border border-white/15"></div>
+                <div class="body-part w-9 h-16 rounded-xl bg-slate-700/80 border border-white/15"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D Controls -->
+          <div class="w-full space-y-3 z-10">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Rotación Horizontal (Y)</label>
+                <input id="rotYSlider" type="range" min="-180" max="180" value="0" class="w-full cursor-pointer" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Escala / Zoom (Z)</label>
+                <input id="zoomSlider" type="range" min="0.75" max="1.35" step="0.05" value="1" class="w-full cursor-pointer" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button onclick="triggerBiometricScan()" class="flex-1 py-2 px-3 rounded-xl bg-accent text-slate-950 font-bold text-xs hover:bg-teal-300 transition cursor-pointer">
+                Simular Reconocimiento Facial
+              </button>
+              <button onclick="toggleWireframe3D()" class="py-2 px-3 rounded-xl bg-white/10 text-white font-semibold text-xs hover:bg-white/15 transition cursor-pointer">
+                Modo Malla 3D
+              </button>
+              <button onclick="toggleAutoSpin3D()" class="py-2 px-3 rounded-xl bg-white/10 text-white font-semibold text-xs hover:bg-white/15 transition cursor-pointer">
+                Auto-Giro
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Biometric Profile Form & Readout -->
+        <div class="lg:col-span-6 p-6 sm:p-8 rounded-3xl bg-card card-border space-y-4">
+          <h3 class="font-display text-xl font-bold text-white">Ficha de Perfil Biométrico y 3D</h3>
+          <p class="text-xs text-slate-400">
+            Personaliza los parámetros visibles de tu perfil en KRONAMV (sin exponer datos sensibles innecesarios).
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Alias o nombre en perfil</label>
+              <input id="bioAliasInput" type="text" value="NAMV-01" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-sm text-white focus:outline-none focus:border-accent" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Foco biométrico principal</label>
+              <select id="bioFocusSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-sm text-white focus:outline-none focus:border-accent">
+                <option value="Geometría Facial + Postura">Geometría Facial + Postura</option>
+                <option value="Ritmo Circadiano + Voz">Ritmo Circadiano + Voz</option>
+                <option value="Composición Corporal 3D">Composición Corporal 3D</option>
+              </select>
+            </div>
+          </div>
+
+          <button onclick="updateBiometricProfile()" class="w-full py-2.5 rounded-xl bg-white/10 border border-white/15 text-white font-semibold text-xs sm:text-sm hover:bg-white/15 transition cursor-pointer">
+            Sincronizar Perfil con Prototipo 3D
+          </button>
+
+          <div id="bioLogBox" class="p-4 rounded-2xl bg-slate-950/80 border border-white/10 font-mono text-xs text-slate-300 space-y-1.5">
+            <div>> Estado: <span class="text-accent">Perfil 3D sincronizado</span></div>
+            <div>> Clave de identidad: <span class="text-white" id="bioKeyDisplay">KRN-BIO-NAMV01-8842</span></div>
+            <div>> Mapeo activo: <span class="text-emerald-400" id="bioMapDisplay">Geometría Facial + Postura</span></div>
+            <div>> Precisión simulada de malla: <span class="text-amber-300">99.4%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Monthly Evolution Engine -->
+  <section id="evolucion" class="py-20 border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-accent text-xs font-semibold uppercase tracking-widest">Mejora continua mes a mes</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">Motor de evolución mensual de KRONAMV</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+            Cada mes incorpora nuevas estrategias globales, mejoras en el motor 3D, ajustes de moneda y automatizaciones sin que el usuario pierda su historial.
+          </p>
+        </div>
+        <button onclick="advanceEvolutionMonth()" class="px-4 py-2.5 rounded-xl bg-accent/15 border border-accent/40 text-accent font-semibold text-xs hover:bg-accent/25 transition cursor-pointer shrink-0">
+          Simular Siguiente Ciclo Mensual
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5" id="evolutionGrid"></div>
+    </div>
+  </section>
+
+  <!-- 6. Launch Center, Trailer & Multi-Channel Ads -->
+  <section id="lanzamiento" class="py-20 border-b border-white/5 bg-slate-950/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <span class="text-accent text-xs font-semibold uppercase tracking-widest">Difusión y viralización</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">Tráiler oficial y anuncios para redes</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2">
+          Guiones listos para grabar, editar y pautar en <strong class="text-white">YouTube</strong>, <strong class="text-white">Facebook</strong>, <strong class="text-white">WhatsApp</strong> y <strong class="text-white">TikTok</strong> bajo la firma <strong class="text-accent">NAMV</strong>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Master Trailer Script -->
+        <div class="lg:col-span-6 p-6 sm:p-8 rounded-3xl bg-card card-border flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-accent/15 text-accent border border-accent/30">Tráiler Maestro (60s)</span>
+              <button onclick="copyTrailerScript()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition cursor-pointer">
+                Copiar Guion
+              </button>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-3">KRONAMV: Tener el control en tus manos</h3>
+            <div id="trailerScriptBox" class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <p><strong class="text-accent">00–10s (El quiebre):</strong> Todos los días el mundo te exige decidir sobre tu dinero, tu tiempo y tu salud, pero te obliga a avanzar sin un sistema claro.</p>
+              <p><strong class="text-accent">10–25s (La solución):</strong> Nace <strong class="text-white">KRONAMV</strong>, creado por <strong class="text-white">NAMV</strong>: modelos de aprendizaje por área, cronogramas a tu medida y control diario de salud en una sola plataforma.</p>
+              <p><strong class="text-accent">25–42s (Tenerlo en tus manos):</strong> Siente lo que es abrir tu teléfono y tener tu rutina, tu avance financiero, tu perfil biométrico y tu prototipo 3D respondiendo a tu ritmo.</p>
+              <p><strong class="text-accent">42–60s (Promoción y llamada a la acción):</strong> Descarga la app gratis y aprovecha la <strong class="text-amber-300">Promoción Fundadora</strong> en tu moneda local antes de que suban las tarifas. <strong class="text-white">KRONAMV: tu siguiente nivel empieza hoy.</strong></p>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 text-[11px] text-slate-400">
+            Nota operativa: la publicación y pauta final en cada red se ejecuta desde tus cuentas oficiales (YouTube/Google Ads, Meta Ads y TikTok Ads) con tu enlace público.
+          </div>
+        </div>
+
+        <!-- Channel Ads Selector -->
+        <div class="lg:col-span-6 p-6 sm:p-8 rounded-3xl bg-card card-border flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap gap-2 mb-5" id="adChannelTabs">
+              <button data-channel="youtube" class="ad-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-accent text-slate-950 cursor-pointer">YouTube</button>
+              <button data-channel="facebook" class="ad-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">Facebook</button>
+              <button data-channel="whatsapp" class="ad-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">WhatsApp</button>
+              <button data-channel="tiktok" class="ad-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">TikTok</button>
+            </div>
+
+            <div id="adChannelContent" class="space-y-3 text-sm text-slate-300"></div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+            <span id="adCopyFeedback" class="text-xs text-accent font-medium">Listo para copiar y publicar</span>
+            <button onclick="copyCurrentAd()" class="px-4 py-2 rounded-xl bg-accent text-slate-950 font-bold text-xs hover:bg-teal-300 transition cursor-pointer">
+              Copiar Anuncio
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. App Download, Multi-Currency Pricing & Financial Analysis -->
+  <section id="app-finanzas" class="py-20 border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-accent text-xs font-semibold uppercase tracking-widest">Descarga gratuita + accesos internos + multimoneda</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">App KRONAMV y estructura de precios accesibles</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-3xl">
+            La descarga de la app es <strong class="text-white">100% gratuita</strong>. Los accesos internos inician con una <strong class="text-amber-300">Promoción Fundadora (-40%)</strong> para facilitar el acceso masivo —especialmente en Perú y Latinoamérica— con revisión gradual al alza en etapas posteriores.
+          </p>
+        </div>
+        <div class="px-4 py-2.5 rounded-2xl bg-card border border-accent/30 text-xs">
+          <span class="text-slate-400">Moneda activa:</span>
+          <strong id="activeCurrencyLabel" class="text-accent ml-1">Perú — Sol (PEN S/)</strong>
+        </div>
+      </div>
+
+      <!-- Free App Download Bar -->
+      <div class="p-6 rounded-3xl bg-gradient-to-r from-accent/15 via-blue-500/10 to-indigo-500/15 border border-accent/30 mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-accent">Descarga Gratuita</span>
+          <h3 class="font-display text-xl font-bold text-white mt-0.5">Instala KRONAMV sin costo inicial</h3>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">
+            Compatible con iOS (App Store), Android (Google Play / paquete directo) y acceso web. Explora módulos base y activa tu plan interno cuando desees.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <button onclick="openModal('app-store')" class="px-4 py-2.5 rounded-xl bg-white text-slate-950 font-bold text-xs hover:bg-slate-200 transition cursor-pointer">App Store (Gratis)</button>
+          <button onclick="openModal('google-play')" class="px-4 py-2.5 rounded-xl bg-accent text-slate-950 font-bold text-xs hover:bg-teal-300 transition cursor-pointer">Google Play (Gratis)</button>
+          <button onclick="openModal('descarga-directa')" class="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white font-semibold text-xs hover:bg-white/15 transition cursor-pointer">Enlace Directo / Web</button>
+        </div>
+      </div>
+
+      <!-- 3 Accessible Internal Plans -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12" id="pricingCardsGrid"></div>
+
+      <!-- Financial Viability & Unit Economics Calculator -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-card card-border">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-4">
+            <span class="text-accent text-xs font-semibold uppercase tracking-widest">Análisis financiero de cobertura</span>
+            <h3 class="font-display text-2xl font-bold text-white">Simulador de ingresos y cobertura mensual</h3>
+            <p class="text-xs sm:text-sm text-slate-400">
+              Calcula cuánto ingresa mensualmente según usuarios activos de pago y compara contra tus costos operativos mensuales (servidores, soporte, herramientas y marketing) en tu moneda seleccionada.
+            </p>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-slate-300">Suscriptores activos mensuales</span>
+                <span id="paidUsersLabel" class="font-bold text-accent">1,200 usuarios</span>
+              </div>
+              <input id="paidUsersRange" type="range" min="100" max="20000" step="100" value="1200" class="w-full cursor-pointer" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-slate-300">Costo operativo mensual estimado (USD base)</span>
+                <span id="opCostBaseLabel" class="font-bold text-slate-200">$1,500 USD</span>
+              </div>
+              <input id="opCostRange" type="range" min="250" max="15000" step="250" value="1500" class="w-full cursor-pointer" />
+            </div>
+
+            <div class="flex items-center gap-2 pt-1">
+              <input id="promoRateToggle" type="checkbox" checked class="w-4 h-4 accent-emerald-400 cursor-pointer" />
+              <label for="promoRateToggle" class="text-xs text-slate-300 cursor-pointer">Aplicar tarifa de Promoción Fundadora (-40%) en el cálculo</label>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-slate-950/70 border border-white/10">
+              <div class="text-xs text-slate-400">Ingreso Mensual Estimado (MRR)</div>
+              <div id="simMrrOut" class="text-2xl sm:text-3xl font-display font-bold text-accent mt-1">S/ 0</div>
+              <div class="text-[11px] text-slate-500 mt-1">Promedio ponderado de planes</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-950/70 border border-white/10">
+              <div class="text-xs text-slate-400">Costo Operativo Mensual</div>
+              <div id="simCostOut" class="text-2xl sm:text-3xl font-display font-bold text-slate-200 mt-1">S/ 0</div>
+              <div class="text-[11px] text-slate-500 mt-1">Infraestructura + difusión</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-950/70 border border-white/10">
+              <div class="text-xs text-slate-400">Margen Neto Mensual</div>
+              <div id="simNetOut" class="text-2xl sm:text-3xl font-display font-bold text-emerald-400 mt-1">S/ 0</div>
+              <div id="simCoverageText" class="text-[11px] text-emerald-300 mt-1">Cobertura: --</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-950/70 border border-white/10">
+              <div class="text-xs text-slate-400">Proyección Anual (ARR)</div>
+              <div id="simArrOut" class="text-2xl sm:text-3xl font-display font-bold text-amber-300 mt-1">S/ 0</div>
+              <div class="text-[11px] text-slate-500 mt-1">A ritmo mensual actual</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Reserved Authorship & INDECOPI Reference -->
+  <section id="autoria" class="py-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="p-6 sm:p-10 rounded-3xl bg-card border border-amber-400/25 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-amber-300 text-xs font-semibold uppercase tracking-widest">Titularidad reservada y respaldo documental</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Firma pública NAMV y ficha de titularidad</h2>
+          </div>
+          <button onclick="copyOwnershipRecord()" class="px-4 py-2 rounded-xl bg-amber-300 text-slate-950 font-bold text-xs hover:bg-amber-200 transition cursor-pointer">
+            Copiar Ficha de Titularidad
+          </button>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          En las secciones visibles para el público, <strong class="text-white">KRONAMV</strong> se presenta bajo el seudónimo o firma operativa <strong class="text-accent">NAMV</strong>. A nivel de registro interno de proyecto, la titularidad corresponde a persona natural:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-slate-950/80 border border-white/10">
+            <div class="text-slate-400">Firma Pública</div>
+            <div class="font-bold text-accent text-sm mt-1">NAMV</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-950/80 border border-white/10">
+            <div class="text-slate-400">Titular (Persona Natural)</div>
+            <div class="font-bold text-white text-sm mt-1">Nilo Alexander Mendez Verastegui</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-950/80 border border-white/10">
+            <div class="text-slate-400">DNI</div>
+            <div class="font-bold text-white font-mono text-sm mt-1">72356039</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-950/80 border border-white/10">
+            <div class="text-slate-400">RUC</div>
+            <div class="font-bold text-white font-mono text-sm mt-1">10723560395</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-950/60 border border-white/10 text-xs text-slate-400 leading-relaxed space-y-1.5">
+          <div><strong class="text-slate-200">Orientación sobre INDECOPI:</strong> Los trámites formales ante INDECOPI (protección de signos distintivos/marcas y registro de obras o software ante Derecho de Autor) se presentan directamente por el titular o su apoderado con su acreditación oficial. Conserva tus archivos fuente, versiones con fecha cierta y constancias de uso del seudónimo <strong class="text-slate-200">NAMV</strong> como respaldo de tu expediente.</div>
+          <div><strong class="text-slate-200">Nota sobre exclusividad técnica:</strong> Un archivo web puede incluir declaraciones de autoría y seudónimo, pero la exclusividad jurídica frente a terceros depende de los registros legales correspondientes en cada jurisdicción.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10 border-t border-white/10 bg-slate-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold text-white text-sm">KRON<span class="text-accent">AMV</span></span>
+        <span>·</span>
+        <span>Plataforma desarrollada bajo la firma pública <strong class="text-slate-200">NAMV</strong></span>
+      </div>
+      <div>Descarga gratuita · Precios accesibles con Promoción Fundadora</div>
+    </div>
+  </footer>
+
+  <!-- Action Modal -->
+  <div id="actionModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-card border border-white/15 rounded-3xl max-w-md w-full p-6 sm:p-7 relative shadow-2xl">
+      <button onclick="closeModal()" aria-label="Cerrar ventana" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center cursor-pointer">
+        ✕
+      </button>
+
+      <div id="modalFormContainer">
+        <span class="text-accent text-xs font-semibold uppercase tracking-wider">KRONAMV · NAMV</span>
+        <h3 id="modalTitle" class="font-display text-2xl font-bold text-white mt-1">Acceso y descarga gratuita</h3>
+        <p id="modalDesc" class="text-xs sm:text-sm text-slate-400 mt-2">
+          Registra tu correo para recibir novedades de descarga gratuita de KRONAMV y la Promoción Fundadora.
+        </p>
+
+        <form onsubmit="submitModalForm(event)" class="mt-5 space-y-3.5">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Nombre o alias</label>
+            <input type="text" required placeholder="Ej. Tu nombre o alias" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-sm text-white focus:outline-none focus:border-accent" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Correo electrónico</label>
+            <input type="email" required placeholder="nombre@correo.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-sm text-white focus:outline-none focus:border-accent" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-accent text-slate-950 font-bold text-sm hover:bg-teal-300 transition cursor-pointer">
+            Confirmar acceso
+          </button>
+        </form>
+      </div>
+
+      <div id="modalSuccessContainer" class="hidden text-center py-4 space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto text-xl font-bold">✓</div>
+        <h4 class="font-display text-xl font-bold text-white">Solicitud registrada en KRONAMV</h4>
+        <p class="text-xs sm:text-sm text-slate-300">
+          Quedó guardada tu referencia para la descarga gratuita de KRONAMV y los beneficios de lanzamiento.
+        </p>
+        <button onclick="closeModal()" class="mt-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition cursor-pointer">
+          Volver a KRONAMV
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Solutions Data
+    const solutions = [
+      { id: 1, category: 'finanzas', badge: 'Dinero y Riqueza', title: 'Control de Flujo y Ahorro', desc: 'Ordena ingresos, gastos fijos y metas de ahorro mensual en moneda local con claridad.' },
+      { id: 2, category: 'productividad', badge: 'Tiempo y Ejecución', title: 'Cronogramas Adaptativos', desc: 'Organiza tu jornada según tu rol, carga laboral y ventanas reales de concentración.' },
+      { id: 3, category: 'salud', badge: 'Salud y Energía', title: 'Control Diario de Salud', desc: 'Monitorea sueño, hidratación, movimiento y recuperación según tu tipo de salud.' },
+      { id: 4, category: 'biometria', badge: 'Perfil 3D', title: 'Prototipo 3D y Biométrico', desc: 'Visualiza un prototipo tridimensional interactivo vinculado a tu perfil y progreso.' },
+      { id: 5, category: 'productividad', badge: 'Estrategia Mensual', title: 'Evolución Mes a Mes', desc: 'Adapta tus objetivos y rutinas cada mes con nuevas prácticas y revisiones.' },
+      { id: 6, category: 'finanzas', badge: 'Proyección', title: 'Simulador de Cobertura', desc: 'Evalúa ingresos recurrentes, costos operativos y márgenes de manera transparente.' },
+      { id: 7, category: 'sostenibilidad', badge: 'Sostenibilidad', title: 'Hábitos de Bajo Impacto', desc: 'Reduce desperdicios y optimiza el consumo energético en tu rutina diaria.' },
+      { id: 8, category: 'salud', badge: 'Constancia', title: 'Tablero de Adherencia', desc: 'Mide el cumplimiento diario de tus hábitos críticos con metas alcanzables.' }
+    ];
+
+    const solutionsGrid = document.getElementById('solutionsGrid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function renderSolutions(filter = 'all') {
+      const filtered = filter === 'all' ? solutions : solutions.filter(s => s.category === filter);
+      solutionsGrid.innerHTML = filtered.map(item => `
+        <div class="p-6 rounded-2xl bg-card card-border flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-accent/10 text-accent border border-accent/20 mb-4">
+              ${item.badge}
+            </span>
+            <h3 class="font-display text-lg font-bold text-white mb-2">${item.title}</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">${item.desc}</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs">
+            <span class="text-slate-400">Módulo KRONAMV</span>
+            <button onclick="openModal('lista-fundadora')" class="text-accent font-semibold hover:underline cursor-pointer">Activar →</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-accent', 'text-slate-950', 'active');
+          b.classList.add('bg-white/5', 'text-slate-300');
+        });
+        btn.classList.remove('bg-white/5', 'text-slate-300');
+        btn.classList.add('bg-accent', 'text-slate-950', 'active');
+        renderSolutions(btn.dataset.filter);
+      });
+    });
+
+    // 2. Teaching Structures & Learning Models by Area
+    const learningModels = {
+      dinero: {
+        title: 'Modelo de Aprendizaje Financiero: Base → Caja → Crecimiento',
+        method: 'Aprendizaje por etapas aplicado a ingresos, gastos esenciales, fondo de reserva y metas mensuales.',
+        steps: [
+          'Fase 1 — Diagnóstico y Liquidez: registra entradas, salidas fijas y fugas pequeñas durante 14 días.',
+          'Fase 2 — Regla de Asignación: separa porcentaje para reserva, operación diaria y objetivo prioritario.',
+          'Fase 3 — Revisión Mensual: ajusta presupuestos según inflación local, ingresos variables y metas del mes.'
+        ],
+        metric: 'Indicador clave: % de ahorro mensual sostenido y cobertura de gastos esenciales.'
+      },
+      tiempo: {
+        title: 'Modelo de Gestión del Tiempo: Bloques Profundos y Cierre Diario',
+        method: 'Planificación por bloques de energía y revisión breve al cierre de la jornada para evitar saturación.',
+        steps: [
+          'Fase 1 — Prioridad Única: define 1 a 3 entregables críticos antes de revisar mensajes o redes.',
+          'Fase 2 — Ventanas de Enfoque: trabaja en bloques focalizados con pausas programadas.',
+          'Fase 3 — Cierre de 10 Minutos: anota avances, pendientes reales y el arranque de mañana.'
+        ],
+        metric: 'Indicador clave: tasa de cumplimiento de bloques críticos sin arrastre excesivo.'
+      },
+      salud: {
+        title: 'Modelo de Salud y Longevidad: Línea Base → Hábito Mínimo → Control Diario',
+        method: 'Adaptación gradual según el perfil de salud de cada persona, priorizando consistencia sobre extremos.',
+        steps: [
+          'Fase 1 — Perfil de Salud: identifica prioridad (sueño, energía metabólica, movilidad o recuperación).',
+          'Fase 2 — Mínimo Viable Diario: define acciones simples que puedas cumplir incluso en días ocupados.',
+          'Fase 3 — Control Estricto Diario: marca checklist diario y ajusta cargas si notas fatiga.'
+        ],
+        metric: 'Indicador clave: % de adherencia diaria al protocolo y calidad del descanso.'
+      },
+      sostenibilidad: {
+        title: 'Modelo de Sostenibilidad: Eficiencia de Recursos y Hábitos Circulares',
+        method: 'Prácticas cotidianas para reducir desperdicios, optimizar energía y tomar decisiones más responsables.',
+        steps: [
+          'Fase 1 — Mapa de Consumo: detecta desperdicios de agua, energía, materiales o compras impulsivas.',
+          'Fase 2 — Sustitución Práctica: adopta alternativas reutilizables y compras planificadas.',
+          'Fase 3 — Auditoría Mensual: mide reducción de residuos y ahorro económico asociado.'
+        ],
+        metric: 'Indicador clave: reducción mensual de desperdicio y ahorro por eficiencia.'
+      }
+    };
+
+    const areaTabs = document.querySelectorAll('.area-tab');
+    const areaLearningPanel = document.getElementById('areaLearningPanel');
+
+    function renderAreaModel(areaKey = 'dinero') {
+      const m = learningModels[areaKey];
+      areaLearningPanel.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-accent">Estructura pedagógica KRONAMV</span>
+            <h3 class="font-display text-2xl font-bold text-white">${m.title}</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">${m.method}</p>
+            <div class="space-y-2.5 pt-2">
+              ${m.steps.map(st => `
+                <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-white/10 text-xs sm:text-sm text-slate-200">
+                  ${st}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="lg:col-span-5 p-5 rounded-2xl bg-slate-950/80 border border-accent/25 space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-accent">Seguimiento y aplicación</div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${m.metric}</p>
+            <div class="pt-2 border-t border-white/10 text-xs text-slate-400">
+              Combina este modelo con el <a href="#cronogramas" class="text-accent underline">Generador de Cronogramas</a> para llevarlo a tu agenda diaria.
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    areaTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        areaTabs.forEach(t => {
+          t.classList.remove('bg-accent', 'text-slate-950');
+          t.classList.add('bg-white/5', 'text-slate-300');
+        });
+        tab.classList.remove('bg-white/5', 'text-slate-300');
+        tab.classList.add('bg-accent', 'text-slate-950');
+        renderAreaModel(tab.dataset.area);
+      });
+    });
+
+    // 3. Adaptive Schedule & Daily Health Control
+    const workHoursRange = document.getElementById('workHoursRange');
+    const sleepHoursRange = document.getElementById('sleepHoursRange');
+    const workHoursVal = document.getElementById('workHoursVal');
+    const sleepHoursVal = document.getElementById('sleepHoursVal');
+    const scheduleBlocksList = document.getElementById('scheduleBlocksList');
+    const scheduleSubtitle = document.getElementById('scheduleSubtitle');
+    const healthChecklist = document.getElementById('healthChecklist');
+    const healthProtocolNote = document.getElementById('healthProtocolNote');
+
+    workHoursRange.addEventListener('input', () => {
+      workHoursVal.textContent = `${workHoursRange.value} h`;
+    });
+    sleepHoursRange.addEventListener('input', () => {
+      sleepHoursVal.textContent = `${sleepHoursRange.value} h`;
+    });
+
+    const healthCheckItemsByType = {
+      'rendimiento-alto': [
+        'Hidratación matinal y control de electrolitos',
+        'Sesión de fuerza o acondicionamiento programado',
+        'Comida post-actividad con proteína y micronutrientes',
+        'Desconexión de pantallas 45 min antes de dormir'
+      ],
+      'recuperacion-estres': [
+        'Respiración pausada o pausa de descarga mental (10 min)',
+        'Caminata al aire libre sin revisión de trabajo',
+        'Cena ligera al menos 2 horas antes de acostarse',
+        'Registro de nivel de estrés y calidad de sueño (1 a 10)'
+      ],
+      'metabolico-peso': [
+        'Desayuno equilibrado dentro de tu ventana definida',
+        'Control de porciones y agua antes de comidas principales',
+        'Caminata activa tras comida principal (15–20 min)',
+        'Registro diario de alimentos y antojos'
+      ],
+      'ergonomia-movilidad': [
+        'Ajuste de altura de pantalla, silla y postura de trabajo',
+        'Pausa activa de movilidad cervical y lumbar cada 60–90 min',
+        'Estiramiento y descarga muscular al cerrar jornada',
+        'Control de tensión física al finalizar el día'
+      ]
+    };
+
+    function generateScheduleAndHealth() {
+      const profile = document.getElementById('profileTypeSelect').value;
+      const healthType = document.getElementById('healthTypeSelect').value;
+      const workH = Number(workHoursRange.value);
+      const sleepH = Number(sleepHoursRange.value);
+
+      const profileNames = {
+        'profesional-tecnico': 'Profesional / Técnico / Proyecto',
+        'emprendedor-negocio': 'Emprendedor / Gestión de Negocio',
+        'estudiante-autonomo': 'Estudio / Trabajo Autónomo',
+        'turnos-operativo': 'Jornada Operativa / Campo'
+      };
+
+      const healthNames = {
+        'rendimiento-alto': 'Alto Rendimiento y Fuerza',
+        'recuperacion-estres': 'Recuperación de Estrés y Sueño',
+        'metabolico-peso': 'Control Metabólico y Alimentación',
+        'ergonomia-movilidad': 'Movilidad, Postura y Carga Física'
+      };
+
+      scheduleSubtitle.textContent = `Perfil: ${profileNames[profile]} · Salud: ${healthNames[healthType]} · Meta sueño: ${sleepH} h`;
+      healthProtocolNote.textContent = `Control estricto para "${healthNames[healthType]}": marca cada punto cumplido hoy.`;
+
+      const halfWork = Math.max(2, Math.round(workH / 2));
+      const blocks = [
+        { time: '06:00 - 07:00', label: 'Activación, hidratación y alineación de prioridades del día', tag: 'Salud + Rutina' },
+        { time: '07:00 - ' + String(7 + halfWork).padStart(2, '0') + ':00', label: `Bloque principal de ejecución (${halfWork} h enfoque)`, tag: 'Alto Impacto' },
+        { time: 'Mediodía', label: 'Alimentación consciente, pausa de recuperación y revisión financiera rápida', tag: 'Control Diario' },
+        { time: 'Tarde', label: `Continuación de tareas (${workH - halfWork} h) y cierre ordenado de pendientes`, tag: 'Ejecución' },
+        { time: 'Noche', label: `Preparación de siguiente día y descanso nocturno (meta ${sleepH} h)`, tag: 'Recuperación' }
+      ];
+
+      scheduleBlocksList.innerHTML = blocks.map(b => `
+        <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="font-mono text-xs text-accent font-semibold mr-2">${b.time}</span>
+            <span class="text-slate-200 text-xs sm:text-sm">${b.label}</span>
+          </div>
+          <span class="self-start sm:self-auto px-2.5 py-0.5 rounded-full text-[11px] bg-white/5 text-slate-300 border border-white/10 shrink-0">${b.tag}</span>
+        </div>
+      `).join('');
+
+      const items = healthCheckItemsByType[healthType] || healthCheckItemsByType['rendimiento-alto'];
+      healthChecklist.innerHTML = items.map((txt, idx) => `
+        <label class="p-3.5 rounded-2xl bg-slate-950/70 border border-white/10 flex items-start gap-3 cursor-pointer hover:border-accent/40 transition">
+          <input type="checkbox" ${idx === 0 ? 'checked' : ''} onchange="updateHealthAdherence()" class="health-check mt-0.5 w-4 h-4 accent-emerald-400 cursor-pointer" />
+          <span class="text-xs text-slate-200 leading-snug">${txt}</span>
+        </label>
+      `).join('');
+
+      updateHealthAdherence();
+    }
+
+    function updateHealthAdherence() {
+      const checks = document.querySelectorAll('.health-check');
+      if (!checks.length) return;
+      const done = Array.from(checks).filter(c => c.checked).length;
+      const pct = Math.round((done / checks.length) * 100);
+      const scoreEl = document.getElementById('healthAdherenceScore');
+      scoreEl.textContent = `${pct}% (${done}/${checks.length})`;
+      scoreEl.className = 'text-xl font-display font-bold ' + (pct >= 75 ? 'text-emerald-400' : pct >= 50 ? 'text-amber-300' : 'text-rose-400');
+    }
+
+    // 4. Biometric Profile & 3D Prototype Controls
+    const avatar3D = document.getElementById('avatar3D');
+    const rotYSlider = document.getElementById('rotYSlider');
+    const zoomSlider = document.getElementById('zoomSlider');
+    const rotReadout = document.getElementById('rotReadout');
+    const scanLine = document.getElementById('scanLine');
+    const bioStatusBadge = document.getElementById('bioStatusBadge');
+
+    function applyManual3DTransform() {
+      avatar3D.classList.remove('auto-spin');
+      const y = Number(rotYSlider.value);
+      const z = Number(zoomSlider.value);
+      avatar3D.style.transform = `rotateY(${y}deg) scale(${z.toFixed(2)})`;
+      rotReadout.textContent = `Y: ${y}° | X: 0° | Z: ${z.toFixed(2)}x`;
+    }
+
+    rotYSlider.addEventListener('input', applyManual3DTransform);
+    zoomSlider.addEventListener('input', applyManual3DTransform);
+
+    function toggleWireframe3D() {
+      avatar3D.classList.toggle('wireframe-mode');
+    }
+
+    function toggleAutoSpin3D() {
+      avatar3D.style.transform = '';
+      avatar3D.classList.toggle('auto-spin');
+      rotReadout.textContent = avatar3D.classList.contains('auto-spin') ? 'AUTO-GIRO ACTIVO' : 'MODO MANUAL';
+    }
+
+    function triggerBiometricScan() {
+      bioStatusBadge.textContent = 'ESCANEANDO BIOMETRÍA...';
+      scanLine.classList.remove('hidden');
+      setTimeout(() => {
+        scanLine.classList.add('hidden');
+        bioStatusBadge.textContent = 'BIO-ID: VERIFICADO';
+        const alias = (document.getElementById('bioAliasInput').value || 'NAMV-01').trim();
+        document.getElementById('bioKeyDisplay').textContent = `KRN-BIO-${alias.toUpperCase().replace(/[^A-Z0-9]/g, '')}-9021`;
+      }, 2200);
+    }
+
+    function updateBiometricProfile() {
+      const alias = (document.getElementById('bioAliasInput').value || 'NAMV-01').trim();
+      const focus = document.getElementById('bioFocusSelect').value;
+      document.getElementById('avatarTagName').textContent = alias.toUpperCase();
+      document.getElementById('bioMapDisplay').textContent = focus;
+      document.getElementById('bioKeyDisplay').textContent = `KRN-BIO-${alias.toUpperCase().replace(/[^A-Z0-9]/g, '')}-7740`;
+    }
+
+    // 5. Monthly Evolution Engine
+    let evolutionMonthOffset = 0;
+    const baseEvolutionCycles = [
+      { cycle: 'Mes 1 — Lanzamiento Base', focus: 'Modelos por área, cronogramas diarios, control de salud y perfil 3D inicial.' },
+      { cycle: 'Mes 2 — Optimización de Hábitos', focus: 'Ajustes automáticos de horarios según adherencia y carga de trabajo.' },
+      { cycle: 'Mes 3 — Expansión 3D y Finanzas', focus: 'Más vistas del prototipo 3D y plantillas de presupuesto por país.' },
+      { cycle: 'Mes 4 — Tendencias y Automatización', focus: 'Incorporación de nuevas prácticas globales y resúmenes semanales.' }
+    ];
+
+    function renderEvolution() {
+      const grid = document.getElementById('evolutionGrid');
+      const items = baseEvolutionCycles.map((item, idx) => {
+        const num = idx + 1 + evolutionMonthOffset;
+        return {
+          badge: `Ciclo Mensual #${num}`,
+          title: idx === 0 && evolutionMonthOffset === 0 ? item.cycle : `Actualización Evolutiva Mes ${num}`,
+          desc: item.focus
+        };
+      });
+
+      grid.innerHTML = items.map(it => `
+        <div class="p-6 rounded-2xl bg-card card-border flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-500/15 text-blue-300 border border-blue-400/25 mb-3">
+              ${it.badge}
+            </span>
+            <h3 class="font-display text-base font-bold text-white mb-2">${it.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${it.desc}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/5 text-[11px] text-accent font-medium">
+            Mejora continua · KRONAMV
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function advanceEvolutionMonth() {
+      evolutionMonthOffset += 1;
+      renderEvolution();
+    }
+
+    // 6. Launch Center & Multi-Channel Ads
+    const channelAds = {
+      youtube: {
+        title: 'YouTube (Pre-roll / Video de Lanzamiento)',
+        body: 'Si sientes que tu tiempo no rinde o tu dinero se dispersa, mira esto: KRONAMV —creado por NAMV— une modelos de dinero, tiempo y salud, cronogramas diarios, control de salud y prototipo 3D en una sola plataforma. Descarga la app gratis y aprovecha la Promoción Fundadora desde precios accesibles en tu moneda antes de que suban.'
+      },
+      facebook: {
+        title: 'Facebook (Feed y Reels)',
+        body: 'Ordena tu dinero, tu cronograma diario, tu salud y tu perfil 3D en un solo sistema. Llega KRONAMV (firma NAMV) con descarga gratuita y Promoción Fundadora por tiempo limitado antes de su actualización de tarifa.'
+      },
+      whatsapp: {
+        title: 'WhatsApp (Estados y Difusión Directa)',
+        body: 'Ya está disponible KRONAMV (por NAMV): organiza tu dinero, tiempo, salud y prototipo 3D en tu celular. App gratis + Promoción Fundadora con precio accesible en tu moneda antes de que suba.'
+      },
+      tiktok: {
+        title: 'TikTok (Video Vertical Rápido)',
+        body: 'Deja de usar apps sueltas para todo. En KRONAMV armas tu cronograma según tu rutina y tu salud, revisas tu perfil 3D y accedes a planes iniciales con Promoción Fundadora. Descarga gratis hoy.'
+      }
+    };
+
+    let currentChannel = 'youtube';
+    const adChannelContent = document.getElementById('adChannelContent');
+    const adCopyFeedback = document.getElementById('adCopyFeedback');
+
+    function renderAdChannel(ch = 'youtube') {
+      currentChannel = ch;
+      const item = channelAds[ch];
+      adChannelContent.innerHTML = `
+        <div class="text-xs font-bold uppercase tracking-wider text-accent">${item.title}</div>
+        <div class="p-4 rounded-2xl bg-slate-950/80 border border-white/10 text-slate-200 leading-relaxed">
+          ${item.body}
+        </div>
+      `;
+      adCopyFeedback.textContent = 'Listo para copiar y publicar';
+    }
+
+    document.querySelectorAll('.ad-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ad-tab').forEach(b => {
+          b.classList.remove('bg-accent', 'text-slate-950');
+          b.classList.add('bg-white/5', 'text-slate-300');
+        });
+        btn.classList.remove('bg-white/5', 'text-slate-300');
+        btn.classList.add('bg-accent', 'text-slate-950');
+        renderAdChannel(btn.dataset.channel);
+      });
+    });
+
+    function copyCurrentAd() {
+      const txt = channelAds[currentChannel].body;
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      adCopyFeedback.textContent = `Anuncio de ${currentChannel.toUpperCase()} copiado.`;
+    }
+
+    function copyTrailerScript() {
+      const txt = document.getElementById('trailerScriptBox').innerText.trim();
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      alert('Guion del Tráiler Maestro de KRONAMV copiado.');
+    }
+
+    // 7. Multi-Currency Pricing & Financial Calculator (Accessible PEN base + LatAm & Global)
+    // Base accessible monthly rates in PEN (S/): Core = 15, Pro = 29, Elite 3D = 49
+    const currencies = {
+      PEN:       { name: 'Perú — Sol (PEN S/)', prefix: 'S/ ', rateFromPEN: 1, decimals: 0 },
+      USD_LATAM: { name: 'LatAm — Dólar (USD $)', prefix: '$', rateFromPEN: 0.27, decimals: 2 },
+      MXN:       { name: 'México — Peso (MXN $)', prefix: 'MX$ ', rateFromPEN: 5.1, decimals: 0 },
+      COP:       { name: 'Colombia — Peso (COP $)', prefix: 'COP ', rateFromPEN: 1120, decimals: 0 },
+      CLP:       { name: 'Chile — Peso (CLP $)', prefix: 'CLP ', rateFromPEN: 255, decimals: 0 },
+      ARS:       { name: 'Argentina — Peso (ARS $)', prefix: 'ARS ', rateFromPEN: 270, decimals: 0 },
+      BRL:       { name: 'Brasil — Real (BRL R$)', prefix: 'R$ ', rateFromPEN: 1.48, decimals: 2 },
+      USD:       { name: 'EE. UU. — Dólar (USD $)', prefix: '$', rateFromPEN: 0.27, decimals: 2 },
+      EUR:       { name: 'Europa — Euro (EUR €)', prefix: '€', rateFromPEN: 0.25, decimals: 2 },
+      GBP:       { name: 'Reino Unido — Libra (GBP £)', prefix: '£', rateFromPEN: 0.21, decimals: 2 }
+    };
+
+    const plansPEN = [
+      {
+        name: 'KRONAMV Esencial',
+        regularPEN: 15,
+        desc: 'Ideal para empezar: modelos de aprendizaje, cronogramas básicos y control diario de salud.',
+        features: ['Cronogramas adaptativos', 'Control diario de salud', 'Actualizaciones mensuales']
+      },
+      {
+        name: 'KRONAMV Integral',
+        regularPEN: 29,
+        featured: true,
+        desc: 'El más elegido: finanzas personales, rutinas avanzadas y seguimiento de metas mes a mes.',
+        features: ['Todo en Esencial', 'Modelos completos de dinero y tiempo', 'Reportes de avance y metas']
+      },
+      {
+        name: 'KRONAMV 3D & Total',
+        regularPEN: 49,
+        desc: 'Experiencia completa con perfil biométrico simulado, prototipo 3D interactivo y herramientas ampliadas.',
+        features: ['Todo en Integral', 'Perfil biométrico y prototipo 3D', 'Acceso anticipado a funciones']
+      }
+    ];
+
+    const globalCurrencySelect = document.getElementById('globalCurrencySelect');
+    const activeCurrencyLabel = document.getElementById('activeCurrencyLabel');
+    const pricingCardsGrid = document.getElementById('pricingCardsGrid');
+    const paidUsersRange = document.getElementById('paidUsersRange');
+    const opCostRange = document.getElementById('opCostRange');
+    const promoRateToggle = document.getElementById('promoRateToggle');
+
+    function formatMoney(amountInPEN, currKey) {
+      const c = currencies[currKey] || currencies.PEN;
+      const val = amountInPEN * c.rateFromPEN;
+      const formatted = val.toLocaleString('es-PE', {
+        minimumFractionDigits: c.decimals,
+        maximumFractionDigits: c.decimals
+      });
+      return `${c.prefix}${formatted}`;
+    }
+
+    function renderPricingAndFinances() {
+      const currKey = globalCurrencySelect.value;
+      const c = currencies[currKey] || currencies.PEN;
+      activeCurrencyLabel.textContent = c.name;
+
+      const usePromo = promoRateToggle.checked;
+
+      pricingCardsGrid.innerHTML = plansPEN.map(p => {
+        const promoPEN = Math.round(p.regularPEN * 0.6);
+        const shownPEN = usePromo ? promoPEN : p.regularPEN;
+        return `
+          <div class="p-6 sm:p-7 rounded-3xl ${p.featured ? 'bg-gradient-to-b from-card to-blue-950/35 border-2 border-accent/60' : 'bg-card card-border'} flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider ${p.featured ? 'text-accent' : 'text-slate-400'}">${p.name}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/15 text-amber-300 border border-amber-400/30">-40% Promo</span>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span class="text-3xl sm:text-4xl font-display font-bold text-white">${formatMoney(shownPEN, currKey)}</span>
+                <span class="text-xs text-slate-400">/ mes</span>
+              </div>
+              <div class="text-xs text-slate-400 mt-1">
+                ${usePromo ? `Tarifa regular tras promoción: <span class="line-through">${formatMoney(p.regularPEN, currKey)}/mes</span>` : `Precio base accesible (promo: ${formatMoney(promoPEN, currKey)}/mes)`}
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300 mt-4 leading-relaxed">${p.desc}</p>
+              <ul class="mt-5 space-y-2 text-xs text-slate-300">
+                ${p.features.map(f => `<li class="flex items-center gap-2"><span class="text-accent font-bold">✓</span><span>${f}</span></li>`).join('')}
+              </ul>
+            </div>
+            <button onclick="openModal('lista-fundadora')" class="mt-6 w-full py-3 rounded-xl ${p.featured ? 'bg-accent text-slate-950 hover:bg-teal-300' : 'bg-white/10 text-white hover:bg-white/15'} font-bold text-xs sm:text-sm transition cursor-pointer">
+              Elegir plan con descarga gratis
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      // Financial coverage simulator
+      const users = Number(paidUsersRange.value);
+      const opCostUSD = Number(opCostRange.value);
+      document.getElementById('paidUsersLabel').textContent = `${users.toLocaleString('es-PE')} usuarios`;
+      document.getElementById('opCostBaseLabel').textContent = `$${opCostUSD.toLocaleString('en-US')} USD`;
+
+      // Weighted average PEN per paid user: ~24 PEN regular or ~14.4 PEN promo
+      const avgPlanPEN = usePromo ? 14.4 : 24.0;
+      const mrrPEN = users * avgPlanPEN;
+      const arrPEN = mrrPEN * 12;
+
+      // Convert opCostUSD to PEN at ~3.70 PEN/USD, then to selected currency
+      const opCostPEN = opCostUSD * 3.70;
+      const netPEN = mrrPEN - opCostPEN;
+
+      document.getElementById('simMrrOut').textContent = formatMoney(mrrPEN, currKey);
+      document.getElementById('simCostOut').textContent = formatMoney(opCostPEN, currKey);
+      document.getElementById('simArrOut').textContent = formatMoney(arrPEN, currKey);
+
+      const netEl = document.getElementById('simNetOut');
+      const covEl = document.getElementById('simCoverageText');
+      netEl.textContent = formatMoney(netPEN, currKey);
+
+      const covPct = opCostPEN > 0 ? Math.round((mrrPEN / opCostPEN) * 100) : 100;
+      if (netPEN >= 0) {
+        netEl.className = 'text-2xl sm:text-3xl font-display font-bold text-emerald-400 mt-1';
+        covEl.className = 'text-[11px] text-emerald-300 mt-1';
+        covEl.textContent = `Cubre costos operativos (${covPct}% de cobertura)`;
+      } else {
+        netEl.className = 'text-2xl sm:text-3xl font-display font-bold text-amber-300 mt-1';
+        covEl.className = 'text-[11px] text-amber-300 mt-1';
+        covEl.textContent = `Cobertura actual: ${covPct}% de costos operativos`;
+      }
+    }
+
+    globalCurrencySelect.addEventListener('change', renderPricingAndFinances);
+    paidUsersRange.addEventListener('input', renderPricingAndFinances);
+    opCostRange.addEventListener('input', renderPricingAndFinances);
+    promoRateToggle.addEventListener('change', renderPricingAndFinances);
+
+    function copyOwnershipRecord() {
+      const txt = [
+        'PROYECTO: KRONAMV',
+        'FIRMA PÚBLICA: NAMV',
+        'TITULAR (PERSONA NATURAL): Nilo Alexander Mendez Verastegui',
+        'DNI: 72356039',
+        'RUC: 10723560395'
+      ].join('
+');
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      alert('Ficha de titularidad de KRONAMV copiada.');
+    }
+
+    // Modal Logic
+    const modal = document.getElementById('actionModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalFormContainer = document.getElementById('modalFormContainer');
+    const modalSuccessContainer = document.getElementById('modalSuccessContainer');
+
+    const modalPresets = {
+      'lista-fundadora': {
+        title: 'Acceso gratuito y Promoción Fundadora',
+        desc: 'Deja tu correo para recibir acceso a la descarga gratuita de KRONAMV y los beneficios iniciales.'
+      },
+      'app-store': {
+        title: 'KRONAMV en App Store (Gratis)',
+        desc: 'Registra tu correo para recibir el aviso de disponibilidad y enlace de descarga gratuita para iPhone/iPad.'
+      },
+      'google-play': {
+        title: 'KRONAMV en Google Play (Gratis)',
+        desc: 'Registra tu correo para recibir el aviso de disponibilidad y enlace de descarga gratuita para Android.'
+      },
+      'descarga-directa': {
+        title: 'Acceso Web y Enlace Directo KRONAMV',
+        desc: 'Déjanos tu correo para enviarte el acceso directo a KRONAMV y novedades de lanzamiento.'
+      }
+    };
+
+    function openModal(mode = 'lista-fundadora') {
+      const preset = modalPresets[mode] || modalPresets['lista-fundadora'];
+      modalTitle.textContent = preset.title;
+      modalDesc.textContent = preset.desc;
+      modalFormContainer.classList.remove('hidden');
+      modalSuccessContainer.classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitModalForm(e) {
+      e.preventDefault();
+      modalFormContainer.classList.add('hidden');
+      modalSuccessContainer.classList.remove('hidden');
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // Initial Renders
+    renderSolutions();
+    renderAreaModel('dinero');
+    generateScheduleAndHealth();
+    renderEvolution();
+    renderAdChannel('youtube');
+    renderPricingAndFinances();
+  </script>
+</body>
+</html>
